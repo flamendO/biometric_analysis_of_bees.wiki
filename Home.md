@@ -3,17 +3,26 @@
 > [!WARNING]
 > **→ Le logiciel n'est disponible que sur WINDOWS !**
 
-**Étape 1** → Vous devez ouvrir le fichier *Installateur* qui se trouve dans */src/Black Bees Installer*
+**Étape 1** → Vous devez ouvrir le fichier *Installateur* qui se trouve dans */src/BlackBeesInstaller.exe*
+
 **Étape 2** → Suivez les indications de l'*installateur* pour finaliser l'installation
 
 # • Documentation Code
 
+> [!WARNING]
+> Si ce n'es pas déjà fait, installez [Python et PIP](https://www.python.org/downloads/) !
+
 > [!TIP]
-> Un fichier *src/dist/gui/installateur_module.ps1* vous permet d'installer directement tous les packages *python* nécessaires pour executer tous les codes. Pour lancer ce script, ouvrez un **powershell**, et lancer directement la commande : 
+> Un fichier *src/dist/gui/installateur_module.ps1* vous permet d'installer directement tous les packages *python* nécessaires pour executer tous les codes dans votre IDE sans à avoir à taper toutes les commandes `pip` à la main. Pour lancer ce script, ouvrez un **powershell**, et lancer directement la commande : 
 
 ```powershell
 .\installateur_module.ps1
 ```
+
+![image](https://github.com/flamendO/biometric_analysis_of_bees/assets/78015005/28ba9004-11dc-4c9c-bf00-f12ebc0f5509)
+
+
+
 
 
 ---------------------------------------------------------------------------------------------------------------------------------------------------------
