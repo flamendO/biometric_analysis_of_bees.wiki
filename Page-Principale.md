@@ -14,7 +14,7 @@ Bienvenue dans la documentation du projet *Black Bees* ! Sur le menu déroulant 
 
 # Credits
 
-@aulympe @boutelis @MarnierAl @flamendO
+[aulympe](https://github.com/aulympe) | [boutelis](https://github.com/boutelis) | [MarnierAl](https://github.com/MarnierAl) | [flamendO](https://github.com/flamendO)
 
 > [!NOTE]
 > Si vous rencontrez des problèmes / avez des questions, n'hesitez pas à me contacter par mail : *flamendO@proton.me*
