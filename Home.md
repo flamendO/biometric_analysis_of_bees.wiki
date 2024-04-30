@@ -181,7 +181,7 @@ def rotate_wing(img_path):
     A = np.zeros(shape)
     
     o = skf.threshold_otsu(image_gray) # Seuillage
-    o = o/1.5
+    o = o/1.5 # Valeur "arbitraire" testé paris plusieurs valeurs et qui donne le meilleur résultat en terme de seuillage
     image_gray[image_gray < o] = 0
     image_gray[image_gray > o] = 1
 
