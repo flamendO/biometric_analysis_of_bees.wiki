@@ -1,4 +1,4 @@
-# Installation
+# • Installation
 
 > [!WARNING]
 > **→ Le logiciel n'est disponible que sur WINDOWS !**
