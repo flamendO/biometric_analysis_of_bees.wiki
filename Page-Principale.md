@@ -1,4 +1,4 @@
-# Home Page
+# Home
 <p align="center">
 
 ![logo](https://github.com/flamendO/biometric_analysis_of_bees/assets/78015005/37002cd1-c48d-40a9-850d-79b8f0952aea)
