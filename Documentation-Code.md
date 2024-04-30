@@ -16,7 +16,7 @@
 
 ---------------------------------------------------------------------------------------------------------------------------------------------------------
 
-## - Extraction des Ailes (**Wing Extraction**)
+## • Extraction des Ailes (**Wing Extraction**)
 
 ### wing_extraction
 
@@ -137,7 +137,7 @@ def extract_file_paths(directory):
 ```
 
 
-## - Rotation des Ailes (Rotate Wing)
+## • Rotation des Ailes (Rotate Wing)
 
 ### rotate_wing
 
@@ -225,7 +225,7 @@ def rotate_wing(img_path):
 ```
 
 
-## - Détection des points (Point Detector)
+## • Détection des points (Point Detector)
 
 
 ### cornerharris
@@ -612,7 +612,7 @@ def detection_point (chemin):
 ```
 
 
-## - Conversion en Excel
+## • Conversion en Excel
 
 ### toExcel
 
