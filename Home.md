@@ -8,7 +8,7 @@
 **Étape 2** → Suivez les indications de l'*installateur* pour finaliser l'installation
 
 
-## Credits
+## • Credits
 
 @aulympe @boutelis @MarnierAl @flamendO
 
