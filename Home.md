@@ -23,12 +23,14 @@
 ### wing_extraction
 
 
-La fonction *wing_extraction* prends en paramètre une image avec les ailes d'abeilles et renvoie le nombre d'image d'aile
+*wing_extraction* est une fonction qui prend en paramètre une image avec les ailes d'abeilles et renvoie le nombre d'image d'aile
 d'abeilles extraites, elle enregistre également les images extraites sous le nom "idx.png" avec idx un entier allant de
 1 au Nombre total d'images détectées.
 
-• Prototype :
-**wing_extraction** : *[filename] -> [number_of_extracted_images]*
+
+> [!IMPORTANT]
+> Prototype : **wing_extraction** : *[String] → [int]*
+
 
 ```python
 def wing_extraction(filename): # Avec l'extension
@@ -119,7 +121,11 @@ def wing_extraction(filename): # Avec l'extension
 
 ### extract_file_paths
 
-La fonction *extract_file_paths* permet d'extraire les chemins de tous les fichiers dans un répertoire avec leur chemin complet.
+*extract_file_paths* est une fonction qui permet d'extraire les chemins de tous les fichiers dans un répertoire avec leur chemin complet.
+
+
+> [!IMPORTANT]
+> Prototype : **wing_extraction** : *[String] → [String]*
 
 ```python
 def extract_file_paths(directory):
@@ -137,7 +143,7 @@ def extract_file_paths(directory):
 
 ### rotate_wing
 
-*rotate_wing* est un module permettant de retourner une image d'aile en fonction de
+*rotate_wing* est un fonction permettant de retourner une image d'aile en fonction de
 la plus grosse nervure de l'aile.
 
 • Étapes : 
@@ -152,10 +158,11 @@ la plus grosse nervure de l'aile.
 
 5- Prendre l'angle median 
 
-6- Tourner l'image par rapport à cet angle
+6- Tourner l'image par rapport à cet angle (en degré)
 
-• Prototype :
-**rotate_wing** : *[image] -> [image_tourne, angle (degré)]*
+
+> [!IMPORTANT]
+> Prototype : **rotate_wing** : *[String] → [image, float]*
 
 
 ```python
@@ -239,11 +246,12 @@ L'image en entrée est en binaire (0, 1). Elle est pré-filtré avant son entré
     
 4- Récupération des coordonnées des points d'intersection.
 
-• Prototype :
-**cornerharris** : *[image, paramètre, threshold] -> [liste_coord]*
+> [!IMPORTANT]
+> Prototype : **cornerharris** : *[Binary_image, float, float] → [list]*
+
 
 ```python
-def cornerharris (image, para1, threshold):
+def cornerharris (image, float, float):
     
     image = np.float32(image)
         
@@ -322,8 +330,9 @@ Mise à jour du seuillage puis appel à *cornerharris* pour réduire le nombre d
 > [!NOTE]
 > On retourne également la liste des distances qui sera utile pour l'indice Hantel
 
-• Prototype :
-**detection_automatique_cubital** : *[image] -> [liste_distances, indice_cubital]*
+
+> [!IMPORTANT]
+> Prototype : **detection_automatique_cubital** : *[image] → [list, float]*
 
 ```python
 def detection_automatique_cubital (img):
@@ -361,7 +370,7 @@ def detection_automatique_cubital (img):
                 A = a
     
     indice_cubital= A/B
-    return (dist, indice_cubital)
+    return (dist, indice_cubital) # renvoie la liste des distances et l'indice cubital
 ```
 
 ---------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -383,8 +392,9 @@ Mise à jour du seuillage puis appel à *cornerharris* pour réduire le nombre d
         
 3- Calcul de l'indice hantel
 
-• Prototype :
-**detection_automatique_hantel** : *[image] -> [liste_distances, indice_hantel]*
+
+> [!IMPORTANT]
+> Prototype : **detection_automatique_hantel** : *[image] → [list, float]*
 
 
 ```python
@@ -426,7 +436,7 @@ def detection_automatique_hantel (img, dist2):
 
     indice_hantel = A/B    
     
-    return indice_hantel
+    return indice_hantel 
 ```
 
 ---------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -441,8 +451,9 @@ def detection_automatique_hantel (img, dist2):
     
 2- On souhaite dans la liste récupérer le maximum des maximums. On donne l'image de la zone à la fonction *detection_automatique_cubital(img)*
 
-• Prototype :
-**detection_pattern_cubital** : *[image] -> [image_matched_area]*
+
+> [!IMPORTANT]
+> Prototype : **detection_pattern_cubital** : *[image] → [image]*
 
 ```python
 def detection_pattern_cubital(image): 
@@ -495,8 +506,9 @@ def detection_pattern_cubital(image):
     
 2- On souhaite dans la liste récupérer le maximum des maximums. On donne l'image de la zone à la fonction *detection_automatique_hantel(img)*
 
-• Prototype :
-**detection_pattern_cubital** : *[image] -> [image_matched_area]*
+
+> [!IMPORTANT]
+> Prototype : **detection_pattern_cubital** : *[image] → [image]*
 
 ```python
 def detection_pattern_hantel(image):
@@ -550,8 +562,9 @@ def detection_pattern_hantel(image):
 
 2- Binarisation de l'image filtrée
 
-• Prototype :
-**detection_pattern_cubital** : *[image] -> [binary_image_filtered]*
+
+> [!IMPORTANT]
+> Prototype : **detection_pattern_cubital** : *[image] → [binary_image]*
 
 ```python
 def filtrage(img):
@@ -581,8 +594,9 @@ def filtrage(img):
     
 Elle retourne les indices qui seront stockés dans le fichier Excel
 
-• Prototype :
-**detection_pattern_cubital** : *[image_path] -> [indice_cubital, indice_hantel]*
+
+> [!IMPORTANT]
+> Prototype : **detection_pattern_cubital** : *[String] → [float, float]*
 
 ```python
 def detection_point (chemin):
@@ -598,6 +612,68 @@ def detection_point (chemin):
 
     return (indice_cubital, indice_hantel)
 ```
+
+
+## Conversion en Excel
+
+### toExcel
+
+*toExcel* est une fonction qui permet de générer un fichier excel. Cette fonction qui prends un dataframe en entrée et un chemin de fichier. 
+
+> [!CAUTION]
+> La structre du dataframe doit être comme suit :
+> N lignes correspondants aux N images analysées, 2 colonnes pour les valeurs des indices. Elle ne retourne rien mais sauvegarde un fichier contenant les valeurs des indices, les moyennes et écarts types. 
+
+
+> [!IMPORTANT]
+> Prototype : **toExcel** : *[NumpyArray(N,2), String] → Void*
+
+```python
+def toExcel(dataset, file_path):
+    path = os.getcwd()
+    filename = "Apiculteur.xlsx"
+    travail = openpyxl.Workbook()
+    sheet = travail.active
+    sheet.title = "Données"
+    lettre_debut = 65
+    
+    print("\nNous sommes à la feuille : " + str(sheet.title))
+   
+    # Écriture des noms de colonnes, pour se placer sur une case du fichier Excel il faut écrire 
+    # LETTRENUMERO, par exemple : A1. L'indicage commence à 1 
+    for j in range(lettre_debut, lettre_debut + dataset.shape[1]):
+        sheet[chr(j) + "1"] = dataset.columns[j - lettre_debut]
+   
+    # Écriture des données
+    for i in range(dataset.shape[0]):
+        for j in range(lettre_debut, lettre_debut + dataset.shape[1]):
+            sheet[chr(j) + str(i + 2)].value = dataset.iloc[i, j - lettre_debut]
+   
+    # Écriture des moyennes et des écarts types
+    moyenne = ["moy indice cubital", "moyenne hantel"]
+    ecart_type = ["E-T indice cubital", "E-T hantel"]
+   
+    for i in range(dataset.shape[1]):
+        # Ecriture des moyennes
+        sheet[chr(lettre_debut + 2 + dataset.shape[1]) + str(i + 1)] = moyenne[i]
+        sheet[chr(lettre_debut + 3 + dataset.shape[1]) + str(i + 1)].value = dataset.iloc[:, i].mean()
+       
+        # Ecriture des écarts types
+        sheet[chr(lettre_debut + 4 + dataset.shape[1]) + str(i + 1)] = ecart_type[i]
+        sheet[chr(lettre_debut + 5 + dataset.shape[1]) + str(i + 1)].value = dataset.iloc[:, i].std()
+   
+    # Sauvegarde
+    travail.save(file_path)
+    print("\nSauvegarde effectuée")
+```
+
+
+
+
+
+
+
+
 
 
 
