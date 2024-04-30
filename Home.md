@@ -15,10 +15,12 @@
 .\installateur_module.ps1
 ```
 
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------
+
 ## Extraction des Ailes (**Wing Extraction**)
 
-> [!NOTE]
-> wing_extraction.py
+### wing_extraction
 
 
 La fonction *wing_extraction* prends en paramètre une image avec les ailes d'abeilles et renvoie le nombre d'image d'aile
@@ -113,8 +115,9 @@ def wing_extraction(filename): # Avec l'extension
     return idx
 ```
 
-> [!NOTE]
-> extract_file_paths.py
+---------------------------------------------------------------------------------------------------------------------------------------------------------
+
+### extract_file_paths
 
 La fonction *extract_file_paths* permet d'extraire les chemins de tous les fichiers dans un répertoire avec leur chemin complet.
 
@@ -132,8 +135,7 @@ def extract_file_paths(directory):
 
 ## Rotation des Ailes (Rotate Wing)
 
-> [!NOTE]
-> rotate_wing.py
+### rotate_wing
 
 *rotate_wing* est un module permettant de retourner une image d'aile en fonction de
 la plus grosse nervure de l'aile.
@@ -220,10 +222,10 @@ def rotate_wing(img_path):
 
 ## Détection des points (Point Detector)
 
-> [!NOTE]
-> cornerharris.py
 
-*cornerharris.py* est un module qui permet de détecter les intersections à l'aide de la fonction **cornerHarris** de OpenCV.
+### cornerharris
+
+*cornerharris* est une fonction qui permet de détecter les intersections à l'aide de la fonction **cornerHarris** de OpenCV.
     
 L'image en entrée est en binaire (0, 1). Elle est pré-filtré avant son entrée dans cornerHarris par la fonction filtrage (nettoyage et affinage). 
     
@@ -246,14 +248,14 @@ def cornerharris (image, para1, threshold):
     image = np.float32(image)
         
     
-    # Première étape
+    # Étape 1
     points = cv2.cornerHarris(image, 5, 3, para1)  # para1 : mis à jour automatiquement par detection_automatique_cubital
     
-    # Deuxième étape
+    # Étape 2
     points_thresh = (points > threshold) * 1       # idem pour threshold
     points_thresh = sku.img_as_ubyte(points_thresh)
     
-    # Troisième étape
+    # Étape 3
     contours, _ = cv2.findContours(
         points_thresh, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
     
@@ -273,7 +275,7 @@ def cornerharris (image, para1, threshold):
                       loDiff=(10, 10, 10), upDiff=(10, 10, 10))
         points_thresh[cy, cx] = 255
     
-    # Quatrième étape
+    # Étape 4
     liste_coord = []
     shape = np.shape(points_thresh)
     for i in range(shape[0]):
@@ -297,3 +299,307 @@ def cornerharris (image, para1, threshold):
         
     return (liste_coord)
 ```
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------
+
+### detection_automatique_cubital
+
+*detection_automatique_cubital* est une fonction permettant de traiter l'indice Cubital
+ 
+• Étapes :
+
+1- Appel de la fonction cornerharris (image, para1, threshold) avec des paramètres initiaux
+        
+2- Boucle tant que on a pas 3 points détectés (nécessaires pour le calcul de l'indice cubital)
+
+> [!WARNING]
+> Cas d'erreur si moins de points détectés → l'indice Cubital est alors mis à 0
+
+Mise à jour du seuillage puis appel à *cornerharris* pour réduire le nombre de point et n'avoir que les intersections
+        
+3- Calcul de l'indice cubital
+
+> [!NOTE]
+> On retourne également la liste des distances qui sera utile pour l'indice Hantel
+
+• Prototype :
+**detection_automatique_cubital** : *[image] -> [liste_distances, indice_cubital]*
+
+```python
+def detection_automatique_cubital (img):
+   
+    img = detection_pattern_cubital(img)   #on travaille sur la zone détectée par detection_automatique_cubital
+    img = skm.skeletonize(1-img)
+    
+    # Étape 1
+    a = 0.05
+    b = 0.01
+    
+    list_coord = cornerharris(img, a, b)
+    taille = len(list_coord)
+    
+    # Étape 2 
+    while ( taille != 3 ): 
+        
+        if ( taille == 0 or taille == 1 or taille == 2 ):
+            return (0,0) 
+  
+        b = b + 0.005   
+        list_coord = cornerharris(img,a,b)
+        taille = len(list_coord)
+          
+    # Étape 3 
+       
+    dist = []
+    dist.append(np.sqrt(((list_coord[0][0] - list_coord[1][0])**2) + (list_coord[0][1] - list_coord[1][1])**2))
+    dist.append(np.sqrt(((list_coord[0][0] - list_coord[2][0])**2) + (list_coord[0][1] - list_coord[2][1])**2))
+    dist.append(np.sqrt(((list_coord[1][0] - list_coord[2][0])**2) + (list_coord[1][1] - list_coord[2][1])**2))
+    B = min(dist)
+    for a in dist :
+        if a != max(dist) :
+            if a != min(dist) :
+                A = a
+    
+    indice_cubital= A/B
+    return (dist, indice_cubital)
+```
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------
+
+### detection_automatique_hantel
+
+*detection_automatique_hantel* est une fonction permettant de traiter l'indice Hantel
+ 
+• Étapes :
+
+1- Appel de la fonction cornerharris (image, para1, threshold) avec des paramètres initiaux
+        
+2- Boucle tant que on a pas 3 points détectés (nécessaires pour le calcul de l'indice hantel)
+
+> [!WARNING]
+> Cas d'erreur si moins de points détectés → l'indice Hantel est alors mis à 0
+
+Mise à jour du seuillage puis appel à *cornerharris* pour réduire le nombre de point et n'avoir que les intersections
+        
+3- Calcul de l'indice hantel
+
+• Prototype :
+**detection_automatique_hantel** : *[image] -> [liste_distances, indice_hantel]*
+
+
+```python
+def detection_automatique_hantel (img, dist2):
+
+    if (dist2 == 0): #si la distance pour l'indice cubitale est nul, alors on a pas réussi à exploiter l'image donc on renvoit 0 aussi ici
+        return 0
+
+    img = detection_pattern_hantel(img)   #on travaille sur la zone détectée par detection_automatique_hantel
+    img = skm.skeletonize(1-img)
+    
+    # Étape 1 
+    a = 0.05
+    b = 0.01
+    
+    list_coord = cornerharris(img, a, b)
+    taille = len(list_coord)
+    
+    
+    # Étape 2 
+    while ( taille != 2 ): 
+        
+        if ( taille == 0 or taille == 1 ):
+            return 0 # On retourne 0 si il y a une erreur
+             
+              
+        b = b + 0.005     
+        list_coord = cornerharris(img,a,b)
+        taille = len(list_coord)
+    
+    
+    # Étape 3 
+    dist = []
+    dist.append(np.sqrt(((list_coord[0][0] - list_coord[1][0])**2) + (list_coord[0][1] - list_coord[1][1])**2))
+    A = max(dist)
+    
+    #on récupère la longeur utile qui a été trouvée dans l'indice cubital
+    B = max(dist2)
+
+    indice_hantel = A/B    
+    
+    return indice_hantel
+```
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------
+
+### detection_pattern_cubital
+
+*detection_pattern_cubital* est une fonction permettant de détecter la zone utile sur laquelle la détection va être réalisée pour l'indice cubital
+ 
+• Étapes :
+   
+1- Test des 6 templates avec la fonction *match_template*. Cette fonction fait "glisser" le masque sur toute l'image et retourne la zone avec le maximum de ressemblance. On stocke ces résultats dans une *liste*
+    
+2- On souhaite dans la liste récupérer le maximum des maximums. On donne l'image de la zone à la fonction *detection_automatique_cubital(img)*
+
+• Prototype :
+**detection_pattern_cubital** : *[image] -> [image_matched_area]*
+
+```python
+def detection_pattern_cubital(image): 
+   
+    # Étape 1
+    
+    matchs = []
+    for k in range (1, 6) :
+        pattern_ref = skio.imread(main_pathname / './images /Masque_cubital_{}.png'.format(k))
+        pattern_ref = pattern_ref[:, :, :3]
+        pattern_ref = skc.rgb2gray(pattern_ref)
+        result = skf.match_template(image, pattern_ref, mode = 'mean')
+        matchs.append(result)
+    
+    # Étape 2
+    max_unique_value = float('-inf')
+    maxi = None
+    
+    for i in matchs :
+        unique_values = set()
+        for row in i:
+            unique_values.update(row)
+        current_max_unique_value = max(unique_values)
+        
+        if current_max_unique_value > max_unique_value:
+            max_unique_value = current_max_unique_value
+            maxi = i
+    
+    #Affichage de l'image originale et la zone correspondant au motif
+    ij = np.unravel_index(np.argmax(maxi), maxi.shape)
+    x, y = ij[::-1]
+
+    fig, (ax1, ax2, ax3) = plt.subplots(1, 3, figsize=(8, 3))
+    hcoin, wcoin = pattern_ref.shape
+    matched_area = image[y:y+hcoin, x:x+wcoin]
+
+    
+    return (matched_area)
+```
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------
+
+### detection_pattern_hantel
+
+*detection_pattern_hantel* est une fonction permettant de détecter la zone utile sur laquelle la détection va être réalisée pour l'indice hantel
+
+• Étapes :
+   
+1- Test des 6 templates avec la fonction *match_template*. Cette fonction fait "glisser" le masque sur toute l'image et retourne la zone avec le maximum de ressemblance. On stocke ces résultats dans une *liste*
+    
+2- On souhaite dans la liste récupérer le maximum des maximums. On donne l'image de la zone à la fonction *detection_automatique_hantel(img)*
+
+• Prototype :
+**detection_pattern_cubital** : *[image] -> [image_matched_area]*
+
+```python
+def detection_pattern_hantel(image):
+ 
+    # Étape 1
+    matchs = []
+    for k in range (1, 8) :
+        pattern_ref = skio.imread(main_pathname / './images /Masque_hantel_{}.png'.format(k))
+        pattern_ref = pattern_ref[:, :, :3]
+        pattern_ref = skc.rgb2gray(pattern_ref)
+        result = skf.match_template(image, pattern_ref, mode = 'mean')
+        matchs.append(result)
+    
+    # Étape 2 
+    max_unique_value = float('-inf')
+    maxi = None
+    
+    for i in matchs :
+        unique_values = set()
+        for row in i:
+            unique_values.update(row)
+        current_max_unique_value = max(unique_values)
+        
+        if current_max_unique_value > max_unique_value:
+            max_unique_value = current_max_unique_value
+            maxi = i
+      
+    
+    ij = np.unravel_index(np.argmax(maxi), maxi.shape)
+    x, y = ij[::-1]
+
+    hcoin, wcoin = pattern_ref.shape
+    rect = plt.Rectangle((x, y), wcoin, hcoin, edgecolor='r', facecolor='none')
+    matched_area = image[y:y+hcoin, x:x+wcoin]
+
+
+    
+    return (matched_area)
+```
+
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------
+
+### filtrage
+
+*filtrage* est une fonction permettant de filtrer les images d'ailes afin d'enlever les impuretés et ne garder que les nervures
+
+• Étapes :
+
+1- Filtrage de l'image
+
+2- Binarisation de l'image filtrée
+
+• Prototype :
+**detection_pattern_cubital** : *[image] -> [binary_image_filtered]*
+
+```python
+def filtrage(img):
+
+    # Étape 1
+    img = skc.rgb2gray(img)
+    img = ske.equalize_adapthist(img,clip_limit=0.01)
+    img = skr.denoise_bilateral(img)
+    img = skm.opening(img,footprint = skm.diamond(1))
+    img = skm.black_tophat(img, footprint = skm.diamond(9))
+
+    # Étape 2
+    img = sku.img_as_uint(img)
+    img = sku.img_as_ubyte(img)
+    img = img/255
+    
+    seuil = 0.2
+    img = (img < seuil)  #image binaire
+    return img
+```
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------
+
+### detection_point
+
+*detection_point* est une fonction qui rassemble toutes les fonctions de la **Détection de points**. Elle récupère l'image qui a été segmentée, elle appelle la fonction filtrage, puis detection_automatique_cubital(img) et detection_automatique_hantel(img, dist)
+    
+Elle retourne les indices qui seront stockés dans le fichier Excel
+
+• Prototype :
+**detection_pattern_cubital** : *[image_path] -> [indice_cubital, indice_hantel]*
+
+```python
+def detection_point (chemin):
+
+    plt.close('all')
+    
+    img = chemin
+    img = img[:, :, :3]
+    img = filtrage(img)
+    
+    dist,indice_cubital = detection_automatique_cubital(img)
+    indice_hantel = detection_automatique_hantel(img, dist)
+
+    return (indice_cubital, indice_hantel)
+```
+
+
+
+
+
