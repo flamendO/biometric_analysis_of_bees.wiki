@@ -16,6 +16,48 @@
 
 ---------------------------------------------------------------------------------------------------------------------------------------------------------
 
+## • Enchaînement du Code
+
+> [!CAUTION]
+> Tout le code démarre dans l'interface graphique, voir *./src/dist/gui/gui.py*
+
+**→ Voici ensuite l'enchaînement de l'analyse pour une image d'aile :**  
+
+1- [Extraction des Ailes](https://github.com/flamendO/biometric_analysis_of_bees/wiki/Documentation-Code#-extraction-des-ailes-wing-extraction)
+
+   [Extraction](https://github.com/flamendO/biometric_analysis_of_bees/wiki/Documentation-Code#wing_extraction)
+
+   [Extraction des fichiers](https://github.com/flamendO/biometric_analysis_of_bees/wiki/Documentation-Code#extract_file_paths)
+
+2- [Rotation des Ailes](https://github.com/flamendO/biometric_analysis_of_bees/wiki/Documentation-Code#-rotation-des-ailes-rotate-wing)
+
+   [Rotation](https://github.com/flamendO/biometric_analysis_of_bees/wiki/Documentation-Code#rotate_wing)
+
+3- [Détection des points](https://github.com/flamendO/biometric_analysis_of_bees/wiki/Documentation-Code#-d%C3%A9tection-des-points-point-detector)
+
+   [Détection point main](https://github.com/flamendO/biometric_analysis_of_bees/wiki/Documentation-Code#detection_point)
+
+   [Détection automatique Cubital](https://github.com/flamendO/biometric_analysis_of_bees/wiki/Documentation-Code#detection_automatique_cubital)
+
+   [Détection pattern Cubital](https://github.com/flamendO/biometric_analysis_of_bees/wiki/Documentation-Code#detection_pattern_cubital)
+
+   [CornerHarris](https://github.com/flamendO/biometric_analysis_of_bees/wiki/Documentation-Code#cornerharris)
+
+   [Détection automatique Hantel](https://github.com/flamendO/biometric_analysis_of_bees/wiki/Documentation-Code#detection_automatique_hantel)
+
+   [Détection patern Hantel](https://github.com/flamendO/biometric_analysis_of_bees/wiki/Documentation-Code#detection_pattern_hantel)
+
+   [CornerHarris](https://github.com/flamendO/biometric_analysis_of_bees/wiki/Documentation-Code#cornerharris)
+
+4- [Conversion en fichier Excel](https://github.com/flamendO/biometric_analysis_of_bees/wiki/Documentation-Code#-conversion-en-excel)
+
+   [ToExcel](https://github.com/flamendO/biometric_analysis_of_bees/wiki/Documentation-Code#toexcel)
+
+   
+
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------
+
 ## • Extraction des Ailes (**Wing Extraction**)
 
 ### wing_extraction
